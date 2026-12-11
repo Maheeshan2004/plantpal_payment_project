@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlantPal | Smart Plant Care & Shopping</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+--forest:#183d2b;--green:#28583c;--leaf:#6d966d;
+--sage:#a8b99a;--mint:#e8efe5;--cream:#faf9f3;
+--white:#fff;--gold:#c99d55;--ink:#26352b;
+--muted:#788078;--border:#e7e9df;
+--shadow:0 12px 35px rgba(28,55,36,.08);
+--radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+.container{width:90%;max-width:1280px;margin:auto}
+.section{padding:75px 0}
+.hidden{display:none!important}
+.eyebrow{color:var(--leaf);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading h2,.feature-content h2,.finder-intro h2,.gift-banner h2{
+font-family:'Playfair Display',serif;color:var(--forest);
+font-size:clamp(30px,4vw,45px);margin:12px 0
+}
+.section-heading p{color:var(--muted);font-size:14px;line-height:1.8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--forest);color:white;padding:13px 22px;border-radius:7px;font-size:13px;font-weight:700;transition:.25s}
+.btn:hover{background:var(--leaf);transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1px solid var(--forest);color:var(--forest)}
+.btn-small{padding:9px 13px;font-size:11px}
+.pill{display:inline-block;padding:7px 13px;border-radius:30px;background:var(--mint);color:var(--green);font-size:11px;font-weight:700}
+
+.announcement{background:var(--forest);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:1px}
+.announcement i{color:#d6c18d;margin-right:7px}
+header{position:sticky;top:0;z-index:1000;background:rgba(250,249,243,.97);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.navbar{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:'Playfair Display',serif;font-size:27px;font-weight:800;color:var(--forest)}
+.logo i{color:var(--leaf)}
+.nav-links{display:flex;align-items:center;gap:18px}
+.nav-links a{font-size:12px;font-weight:700;color:#455348}
+.nav-links a:hover{color:var(--leaf)}
+.nav-actions{display:flex;align-items:center;gap:15px}
+.nav-actions button{background:none;color:var(--forest);font-size:17px}
+.icon-btn{position:relative}
+.count{position:absolute;top:-9px;right:-10px;background:var(--gold);color:white;font-size:9px;padding:3px 6px;border-radius:20px}
+.user-button{border:1px solid var(--border)!important;border-radius:30px;padding:9px 13px!important;font-size:11px!important;font-weight:700}
+.menu-toggle{display:none}
+
+.hero{min-height:600px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(12,37,24,.91),rgba(12,37,24,.5),rgba(12,37,24,.1)),url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=2000&q=90') center/cover}
+.hero-content{max-width:650px;padding:75px 0}
+.hero-tag{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:10px 16px;font-size:11px;letter-spacing:2px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(43px,6vw,76px);line-height:1.08;margin:25px 0 20px}
+.hero h1 span{color:#c8d9b9}
+.hero p{color:#e3e9df;max-width:520px;line-height:1.9;font-size:14px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero .btn-outline{border-color:#ffffffaa;color:white}
+.hero .btn-outline:hover{background:white;color:var(--forest)}
+.hero-stats{display:flex;gap:35px;margin-top:40px}
+.hero-stat strong{display:block;font-size:23px;font-family:'Playfair Display',serif}
+.hero-stat span{font-size:10px;color:#d7e1d4}
+
+.trust-strip{background:#eff2e9;padding:23px 0}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.trust-item{display:flex;align-items:center;justify-content:center;gap:13px}
+.trust-item i{font-size:23px;color:var(--leaf)}
+.trust-item strong{font-size:12px;display:block}
+.trust-item small{font-size:10px;color:var(--muted)}
+
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.category-card{height:270px;border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer}
+.category-card img{height:100%;transition:.5s}
+.category-card:hover img{transform:scale(1.08)}
+.category-card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(8,30,17,.8))}
+.category-text{position:absolute;bottom:23px;left:23px;z-index:2;color:white}
+.category-text h3{font-family:'Playfair Display',serif;font-size:23px}
+.category-text span{font-size:11px;color:#e5eee2}
+.reference-link{display:inline-block;margin-top:15px;color:var(--green);font-size:12px;font-weight:800}
+
+.shop-section{background:#f0f2eb}
+.shop-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.search-box{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--border);border-radius:8px;padding:12px 15px;min-width:250px;flex:1;max-width:400px}
+.search-box input{border:0;outline:0;width:100%;background:transparent;font-size:12px}
+.toolbar-right select{padding:11px 14px;border:1px solid var(--border);border-radius:7px;background:white;font-size:12px}
+.filter-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filter-btn{padding:9px 16px;border-radius:30px;background:white;border:1px solid var(--border);font-size:11px;font-weight:700;color:#566157}
+.filter-btn.active,.filter-btn:hover{background:var(--forest);color:white}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product-card{background:white;border-radius:13px;overflow:hidden;border:1px solid #edf0e9;transition:.3s}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.product-image{height:225px;position:relative;overflow:hidden;background:#e9eee5}
+.product-image img{height:100%;transition:.5s}
+.product-card:hover .product-image img{transform:scale(1.06)}
+.product-badge{position:absolute;top:13px;left:13px;background:white;color:var(--green);font-size:9px;font-weight:800;padding:7px 11px;border-radius:20px}
+.wishlist-btn{position:absolute;right:13px;top:13px;width:34px;height:34px;border-radius:50%;background:white;color:#7b827a}
+.wishlist-btn.liked{color:#d85b64}
+.product-info{padding:17px}
+.product-category{font-size:10px;color:var(--leaf);font-weight:800;text-transform:uppercase}
+.product-info h3{font-family:'Playfair Display',serif;font-size:18px;margin:7px 0}
+.product-rating{color:#d1a04f;font-size:11px}
+.product-rating span{color:#999;margin-left:5px}
+.product-meta{display:flex;gap:12px;margin:12px 0;color:var(--muted);font-size:10px;flex-wrap:wrap}
+.product-bottom{display:flex;justify-content:space-between;align-items:center}
+.product-price{font-weight:800;color:var(--forest);font-size:15px}
+.add-cart{background:var(--forest);color:white;width:36px;height:36px;border-radius:50%}
+.empty-state{text-align:center;padding:40px;color:var(--muted);grid-column:1/-1}
+
+.feature-banner{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:#e7ede1;border-radius:22px;min-height:400px}
+.feature-banner img{height:100%;min-height:400px}
+.feature-content{padding:45px;display:flex;flex-direction:column;justify-content:center}
+.feature-content p{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:23px}
+
+.finder-section{background:var(--forest);color:white}
+.finder-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:45px;align-items:center}
+.finder-intro h2{color:white}
+.finder-intro p{color:#d5e1d3;font-size:13px;line-height:1.9}
+.finder-box{background:white;color:var(--ink);padding:28px;border-radius:16px}
+.finder-box h3{font-family:'Playfair Display',serif;font-size:25px;margin-bottom:8px}
+.finder-box>p{font-size:11px;color:var(--muted);margin-bottom:20px}
+.form-group{margin:14px 0}
+.form-group label{display:block;font-size:11px;font-weight:800;margin-bottom:7px}
+.form-group select,.form-group input,.form-group textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:7px;background:#fff;outline:none;font-size:12px}
+.form-group textarea{min-height:90px}
+.finder-result{margin-top:18px;padding:15px;background:var(--mint);border-radius:8px;color:var(--forest);font-size:12px;line-height:1.8}
+
+.care-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.care-card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px #00000006}
+.care-card img{height:200px}
+.care-content{padding:22px}
+.care-content small{color:var(--leaf);font-size:10px;font-weight:800;letter-spacing:1px}
+.care-content h3{font-family:'Playfair Display',serif;font-size:20px;margin:10px 0}
+.care-content p{font-size:12px;color:var(--muted);line-height:1.8}
+.text-link{display:inline-block;color:var(--green);font-size:12px;font-weight:800;margin-top:15px;background:none}
+
+.calendar-section{background:#eff2e9}
+.calendar-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:25px}
+.calendar-intro,.calendar-card{background:white;border-radius:15px;padding:28px}
+.calendar-intro h3,.calendar-card h3{font-family:'Playfair Display',serif;font-size:25px;margin:10px 0}
+.calendar-intro p{font-size:12px;color:var(--muted);line-height:1.8}
+.task-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.task-form input{flex:1;min-width:130px;padding:11px;border:1px solid var(--border);border-radius:6px;font-size:11px}
+.task-item{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px}
+.task-item.done span{text-decoration:line-through;color:#9ca49b}
+.task-item span{flex:1}
+.task-item button,.journal-item button{background:none;color:#bd6969}
+.task-item input{accent-color:var(--green)}
+.journal-box{max-width:850px;margin:auto;background:white;padding:30px;border-radius:16px;box-shadow:var(--shadow)}
+.journal-top{text-align:center;margin-bottom:25px}
+.journal-top h3{font-family:'Playfair Display',serif;font-size:26px}
+.journal-top p{font-size:12px;color:var(--muted);margin-top:8px}
+.journal-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+.journal-form input,.journal-form select{width:100%;padding:12px;border:1px solid var(--border);border-radius:7px;font-size:11px;background:white}
+.journal-list{margin-top:25px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.journal-item{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--border);border-radius:10px}
+.journal-icon{width:42px;height:42px;display:grid;place-items:center;background:var(--mint);color:var(--green);border-radius:10px}
+.journal-item div:nth-child(2){flex:1}
+.journal-item strong{display:block;font-size:12px}
+.journal-item small{font-size:10px;color:var(--muted)}
+
+.community{background:#f7f5ec}
+.community-grid,.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.community-card,.review-card{background:white;border-radius:14px;padding:25px;border:1px solid var(--border)}
+.community-card i{font-size:25px;color:var(--leaf)}
+.community-card h3{font-family:'Playfair Display',serif;margin:15px 0 8px}
+.community-card p,.review-card>p{font-size:12px;color:var(--muted);line-height:1.8}
+.gift-banner{min-height:360px;border-radius:20px;display:flex;align-items:center;padding:45px;color:white;background:linear-gradient(90deg,rgba(16,43,27,.9),rgba(16,43,27,.25)),url('https://dandelionflorist.au/cdn/shop/articles/69e59f2a-6c30-43c0-bb80-0fd19ed3aba9.webp?v=1781407474&width=1100') center/cover}
+.gift-banner h2{color:white;max-width:500px}
+.gift-banner p{font-size:13px;color:#e5ebdf;margin-bottom:25px}
+.stars{color:#d0a04e;font-size:12px}
+.review-card>p{margin:17px 0}
+.reviewer{display:flex;align-items:center;gap:12px}
+.reviewer strong{display:block;font-size:12px}
+.reviewer small{font-size:10px;color:var(--muted)}
+.review-form{max-width:650px;margin:35px auto 0;background:white;padding:25px;border-radius:14px}
+
+.newsletter{background:#e7ede1;text-align:center;padding:65px 20px}
+.newsletter h2{font-family:'Playfair Display',serif;font-size:35px;color:var(--forest)}
+.newsletter p{font-size:12px;color:var(--muted);margin:12px 0 23px}
+.newsletter-form{display:flex;gap:8px;max-width:480px;margin:auto}
+.newsletter-form input{flex:1;min-width:0;padding:14px;border:1px solid var(--border);border-radius:7px}
+footer{background:#163626;color:white;padding:60px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:30px;margin-bottom:40px}
+.footer-logo{font-family:'Playfair Display',serif;font-size:27px;margin-bottom:15px}
+.footer-logo i{color:#a9c49d}
+footer p,footer a{color:#c4d2c3;font-size:11px;line-height:2.2}
+footer h3{font-size:13px;margin-bottom:15px}
+.footer-links{display:flex;flex-direction:column}
+.social-links{display:flex;gap:16px;margin-top:17px}
+.copyright{border-top:1px solid #ffffff22;text-align:center;padding-top:20px}
+
+.modal-backdrop{position:fixed;inset:0;background:#0009;z-index:3000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.show{display:flex}
+.modal{background:white;border-radius:16px;width:100%;max-width:650px;max-height:90vh;overflow:auto;position:relative;padding:30px}
+.modal-close{position:absolute;right:18px;top:15px;background:none;font-size:22px;color:#666}
+.modal h2{font-family:'Playfair Display',serif;color:var(--forest);margin-bottom:15px}
+.modal p{font-size:13px;color:var(--muted);line-height:1.8}
+.modal-product{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.modal-product img{height:270px;border-radius:10px}
+.modal-product h3{font-family:'Playfair Display',serif;font-size:24px;margin:10px 0}
+.modal-product .price{font-size:20px;margin:15px 0;font-weight:800;color:var(--forest)}
+.overlay{position:fixed;inset:0;background:#0008;z-index:2000;display:none}
+.overlay.show{display:block}
+.cart-drawer{position:fixed;z-index:2001;right:-460px;top:0;height:100%;width:420px;max-width:92%;background:white;padding:25px;transition:.35s;overflow:auto}
+.cart-drawer.open{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.cart-header h2{font-family:'Playfair Display',serif}
+.cart-header button{background:none;font-size:23px}
+.cart-item{display:flex;gap:12px;padding:18px 0;border-bottom:1px solid var(--border)}
+.cart-item img{width:75px;height:80px;border-radius:8px}
+.cart-item-info{flex:1}
+.cart-item-info strong{font-size:12px;display:block;margin:5px 0}
+.cart-item-info small{color:var(--green);font-weight:800}
+.quantity{display:flex;align-items:center;gap:10px;margin-top:9px}
+.quantity button{width:23px;height:23px;border-radius:5px;background:var(--mint);color:var(--green)}
+.remove-item{background:none;color:#bd6969;margin-left:auto}
+.cart-summary{display:flex;justify-content:space-between;font-weight:800;margin-top:22px}
+.cart-note{font-size:10px;color:var(--muted);margin-top:14px;line-height:1.7}
+.toast{position:fixed;bottom:25px;right:25px;z-index:5000;background:var(--forest);color:white;padding:14px 20px;border-radius:8px;font-size:12px;opacity:0;transform:translateY(15px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:1050px){
+.nav-links{gap:10px}.nav-links a{font-size:10px}
+.product-grid{grid-template-columns:repeat(3,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+.menu-toggle{display:block}
+.nav-links{display:none;position:absolute;top:75px;left:0;width:100%;background:var(--cream);padding:22px;flex-direction:column;box-shadow:var(--shadow);align-items:flex-start}
+.nav-links.show{display:flex}
+.user-button{display:none}
+.hero{min-height:550px}
+.trust-grid{grid-template-columns:repeat(2,1fr)}
+.category-grid{grid-template-columns:repeat(2,1fr)}
+.product-grid{grid-template-columns:repeat(2,1fr)}
+.feature-banner,.finder-layout,.calendar-layout{grid-template-columns:1fr}
+.feature-banner img{min-height:250px;max-height:300px}
+.feature-content{padding:28px}
+.care-grid,.community-grid,.review-grid{grid-template-columns:1fr}
+.journal-form{grid-template-columns:1fr 1fr}
+.journal-form button{grid-column:1/-1}
+.journal-list{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+.container{width:92%}.hero h1{font-size:42px}
+.hero-stats{gap:18px}.hero-stat strong{font-size:19px}
+.category-grid{gap:10px}.category-card{height:180px}
+.category-text{left:13px;bottom:15px}.category-text h3{font-size:17px}
+.product-grid{gap:12px}.product-image{height:160px}
+.product-info{padding:12px}.product-info h3{font-size:15px}
+.product-price{font-size:12px}.product-meta{gap:7px}
+.shop-toolbar{align-items:stretch}.search-box{max-width:none}
+.journal-box{padding:18px}.journal-form{grid-template-columns:1fr}
+.gift-banner{padding:25px}.footer-grid{grid-template-columns:1fr}
+.newsletter-form{flex-direction:column}.modal-product{grid-template-columns:1fr}
+}
+
+#checkoutModal .modal{max-width:620px}
+#checkoutModal .form-group{margin:10px 0}
+#checkoutModal .form-group input,#checkoutModal .form-group textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:7px;font-size:13px}
+#checkoutModal .form-group textarea{min-height:75px}
+#payNowButton:disabled{opacity:.6;cursor:wait}
+
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+<i class="fa-solid fa-seedling"></i>
+FREE ISLANDWIDE DELIVERY FOR ORDERS ABOVE LKR 5,000
+</div>
+
+<header>
+<div class="container navbar">
+<a href="#home" class="logo"><img src="C:\Users\Acer\Downloads\plantpal_payment_project\WhatsApp Image 2026-10-28 at 10.19.13 PM.jpeg"  width="75" height="75">
+
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#shop">Shop</a>
+<a href="#finder">Plant Finder</a>
+<a href="#care">Care Guide</a>
+<a href="#myplants">My Plants</a>
+<a href="#community">Community</a>
+</nav>
+
+<div class="nav-actions">
+<button class="icon-btn" onclick="showWishlist()" title="Wishlist">
+<i class="fa-regular fa-heart"></i><span class="count" id="wishCount">0</span>
+</button>
+<button class="icon-btn" onclick="openCart()" title="Shopping cart">
+<i class="fa-solid fa-bag-shopping"></i><span class="count" id="cartCount">0</span>
+</button>
+<button class="user-button" onclick="openAccount()"><i class="fa-regular fa-user"></i> My Account</button>
+<button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+</div>
+</div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+<span class="hero-tag">WELCOME TO PLANTPAL</span>
+<h1>Grow Your Own Little <span>Green World.</span></h1>
+<p>Discover beautiful plants, find the perfect green companion, learn smart plant care and bring more nature into your everyday life.</p>
+<div class="hero-buttons">
+<a href="#shop" class="btn">Explore Plants <i class="fa-solid fa-arrow-right"></i></a>
+<a href="#finder" class="btn btn-outline">Find My Plant</a>
+</div>
+<div class="hero-stats">
+<div class="hero-stat"><strong>100+</strong><span>Plant Collections</span></div>
+<div class="hero-stat"><strong>1,200+</strong><span>Happy Plant Lovers</span></div>
+<div class="hero-stat"><strong>24/7</strong><span>Care Information</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="trust-strip">
+<div class="container trust-grid">
+<div class="trust-item"><i class="fa-solid fa-truck-fast"></i><div><strong>Islandwide Delivery</strong><small>Across Sri Lanka</small></div></div>
+<div class="trust-item"><i class="fa-solid fa-leaf"></i><div><strong>Healthy Plants</strong><small>Carefully selected</small></div></div>
+<div class="trust-item"><i class="fa-solid fa-seedling"></i><div><strong>Expert Plant Tips</strong><small>Learn and grow</small></div></div>
+<div class="trust-item"><i class="fa-solid fa-shield-heart"></i><div><strong>Secure Experience</strong><small>Shop with confidence</small></div></div>
+</div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+<div class="container">
+<div class="section-heading">
+<span class="eyebrow">Explore Our World</span>
+<h2>Find Your Green Style</h2>
+<p>Discover plant collections that match your home, lifestyle and personality.</p>
+<a class="reference-link" href="https://share.google/3psfJel2UHPrPIGR3" target="_blank" rel="noopener noreferrer">
+Explore More Plant References <i class="fa-solid fa-arrow-up-right-from-square"></i>
+</a>
+</div>
+
+<div class="category-grid">
+<div class="category-card" onclick="setCategory('Indoor')">
+<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=85" alt="Indoor plants">
+<div class="category-text"><h3>Indoor Plants</h3><span>Green living starts here →</span></div>
+</div>
+
+<div class="category-card" onclick="setCategory('Succulent')">
+<img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=700&q=85" alt="Succulents">
+<div class="category-text"><h3>Succulents</h3><span>Small plants, big beauty →</span></div>
+</div>
+
+<div class="category-card" onclick="setCategory('Flowering')">
+<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=85" alt="Flowering plants">
+<div class="category-text"><h3>Flowering Plants</h3><span>Add colour to your life →</span></div>
+</div>
+
+<div class="category-card" onclick="setCategory('Outdoor')">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlzpf6pduybj7r_o3qK_GTPTkbmN1mCtPB1fZ1J54-rw&s=10" alt="Outdoor plants">
+<div class="category-text"><h3>Outdoor Plants</h3><span>Bring nature outside →</span></div>
+</div>
+
+<div class="category-card" onclick="setCategory('Fertilizer')">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKX7X4vw9FQ6hnGfLyhD_ONyEvGoZVxHGKYnVy098GrA&s=10" alt="Fertilizers">
+<div class="category-text"><h3>Fertilizers</h3><span>Healthy growth starts here →</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SHOP -->
+<section class="section shop-section" id="shop">
+<div class="container">
+<div class="section-heading">
+<span class="eyebrow">The Plant Collection</span>
+<h2>Discover Your Next Plant</h2>
+<p>Explore our collection of plants and gardening products.</p>
+</div>
+
+<div class="shop-toolbar">
+<div class="search-box">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input id="searchInput" type="search" placeholder="Search plants or fertilizers..." oninput="renderProducts()">
+</div>
+<div class="toolbar-right">
+<select id="sortSelect" onchange="renderProducts()">
+<option value="default">Sort: Featured</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+<option value="name">Name: A to Z</option>
+</select>
+</div>
+</div>
+
+<div class="filter-list">
+<button class="filter-btn active" onclick="setCategory('All',this)">All Products</button>
+<button class="filter-btn" onclick="setCategory('Indoor',this)">Indoor</button>
+<button class="filter-btn" onclick="setCategory('Succulent',this)">Succulents</button>
+<button class="filter-btn" onclick="setCategory('Flowering',this)">Flowering</button>
+<button class="filter-btn" onclick="setCategory('Outdoor',this)">Outdoor</button>
+<button class="filter-btn" onclick="setCategory('Fertilizer',this)">Fertilizers</button>
+</div>
+
+<div class="product-grid" id="productGrid"></div>
+</div>
+</section>
+
+<!-- FEATURE -->
+<section class="section">
+<div class="container">
+<div class="feature-banner">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7-Bc6RhVizjPGUkaHF4jsgtgZxMhnUXf3KirlT4oMx2rGr7funUn_p5Bn&s=10" alt="Beautiful indoor plants">
+<div class="feature-content">
+<span class="eyebrow">A Greener Lifestyle</span>
+<h2>Small Plants. Big Positive Changes.</h2>
+<p>Create a refreshing environment with carefully selected plants. Explore our collections and start building your own personal green space.</p>
+<div><a href="#shop" class="btn">Shop the Collection</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PLANT FINDER -->
+<section class="section finder-section" id="finder">
+<div class="container finder-layout">
+<div class="finder-intro">
+<span class="eyebrow">PERSONALIZED PLANT MATCH</span>
+<h2>Find the Perfect Plant for Your Space.</h2>
+<p>Answer a few simple questions and discover plants that match your lifestyle, sunlight and care preferences.</p>
+</div>
+
+<div class="finder-box">
+<h3>Let's Find Your Plant 🌱</h3>
+<p>Complete the questions below to receive recommendations.</p>
+
+<div class="form-group">
+<label>1. Where will you keep your plant?</label>
+<select id="findPlace">
+<option value="Indoor">Inside my home</option>
+<option value="Outdoor">Outside my home</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>2. How much sunlight is available?</label>
+<select id="findLight">
+<option value="Low">Low sunlight</option>
+<option value="Medium">Medium sunlight</option>
+<option value="High">Bright sunlight</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>3. How much time can you spend on plant care?</label>
+<select id="findTime">
+<option value="Low">Very little time</option>
+<option value="Medium">Some time</option>
+<option value="High">More time</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>4. What type of plant do you prefer?</label>
+<select id="findType">
+<option value="Any">Any type</option>
+<option value="Flowering">Flowering plants</option>
+<option value="Succulent">Succulents</option>
+<option value="Indoor">Decorative green plants</option>
+</select>
+</div>
+
+<button class="btn" style="width:100%" onclick="findPlant()">Get My Recommendation <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+<div id="finderResult" class="finder-result hidden"></div>
+</div>
+</div>
+</section>
+
+<!-- CARE GUIDE -->
+<section class="section" id="care">
+<div class="container">
+<div class="section-heading">
+<span class="eyebrow">Plant Knowledge</span>
+<h2>Learn How to Care for Your Plants</h2>
+<p>Simple guidance to help your plants stay healthy and beautiful.</p>
+</div>
+
+<div class="care-grid">
+<div class="care-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkxkUPv_J6EFqFvlq-D_9Q7MV-9FmjVTfRc_0SSxJ04Q&s=10" alt="Watering plants">
+<div class="care-content">
+<small>WATERING</small>
+<h3>Watering Tips</h3>
+<p>Learn how to water plants correctly and avoid overwatering.</p>
+<button class="text-link" onclick="showCare('watering')">Read More →</button>
+</div>
+</div>
+
+<div class="care-card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKnyUm6sIekmQzj231SSjt1hkKYK3E0njSL1TcSgVQvqP1o6bp7OmFY44&s=10" alt="Sunlight">
+<div class="care-content">
+<small>SUNLIGHT</small>
+<h3>Light Requirements</h3>
+<p>Understand direct sunlight, indirect sunlight and shade.</p>
+<button class="text-link" onclick="showCare('sunlight')">Read More →</button>
+</div>
+</div>
+
+<div class="care-card">
+<img src="https://www.dteliving.com/wordpress/wp-content/uploads/2023/08/blog-post-feed-plants-2.jpg" alt="Fertilizer">
+<div class="care-content">
+<small>PLANT NUTRITION</small>
+<h3>Fertilizer Guide</h3>
+<p>Learn about organic and mineral fertilizers and their uses.</p>
+<button class="text-link" onclick="showCare('fertilizer')">Read More →</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CARE REMINDERS -->
+<section class="section calendar-section">
+<div class="container calendar-layout">
+<div class="calendar-intro">
+<span class="eyebrow">PLANT CARE ROUTINE</span>
+<h3>Never Forget to Care for Your Plants.</h3>
+<p>Create your own care tasks and keep track of completed activities.</p>
+<div class="task-form">
+<input id="taskInput" placeholder="Enter a care task...">
+<button class="btn btn-small" onclick="addTask()">Add Task</button>
+</div>
+<p style="margin-top:20px">Total Tasks: <strong id="taskTotal">0</strong> | Completed: <strong id="taskDone">0</strong></p>
+</div>
+
+<div class="calendar-card">
+<h3>My Care Checklist 🌿</h3>
+<div id="taskList"></div>
+</div>
+</div>
+</section>
+
+<!-- MY PLANTS -->
+<section class="section" id="myplants">
+<div class="container">
+<div class="journal-box">
+<div class="journal-top">
+<span class="eyebrow">MY PERSONAL COLLECTION</span>
+<h3>My Plants Journal</h3>
+<p>Keep your favourite plants together in one place.</p>
+</div>
+
+<div class="journal-form">
+<input id="myPlantName" placeholder="Enter plant name">
+<select id="myPlantType">
+<option>Indoor</option>
+<option>Outdoor</option>
+<option>Succulent</option>
+<option>Flowering</option>
+</select>
+<button class="btn" onclick="addMyPlant()">Add Plant</button>
+</div>
+
+<div class="journal-list" id="journalList"></div>
+</div>
+</div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="section community" id="community">
+<div class="container">
+<div class="section-heading">
+<span class="eyebrow">PlantPal Community</span>
+<h2>Grow Together</h2>
+<p>Discover inspiration and enjoy the benefits of a greener lifestyle.</p>
+</div>
+
+<div class="community-grid">
+<div class="community-card">
+<i class="fa-solid fa-seedling"></i>
+<h3>Plant Learning</h3>
+<p>Discover helpful information about different plant varieties and their care requirements.</p>
+</div>
+<div class="community-card">
+<i class="fa-solid fa-house"></i>
+<h3>Green Living</h3>
+<p>Make your home and workspace more refreshing with beautiful plants.</p>
+</div>
+<div class="community-card">
+<i class="fa-solid fa-heart"></i>
+<h3>Plant Lovers</h3>
+<p>Build your personal collection and share your gardening experiences.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- GIFTS -->
+<section class="section">
+<div class="container">
+<div class="gift-banner">
+<div>
+<span class="eyebrow" style="color:#d6c18d">SPECIAL GIFT COLLECTION</span>
+<h2>Give the Gift of Green Happiness.</h2>
+<p>Beautiful plants make meaningful gifts for every special occasion.</p>
+<a href="#shop" class="btn btn-gold">Explore Gifts <i class="fa-solid fa-gift"></i></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<span class="eyebrow">Customer Experiences</span>
+<h2>What Plant Lovers Say</h2>
+<p>Share your experience with PlantPal.</p>
+</div>
+
+<div class="review-grid" id="reviewGrid">
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"Beautiful plants and a very helpful shopping experience."</p>
+<div class="reviewer"><div><strong>Happy Customer</strong><small>PlantPal Customer</small></div></div>
+</div>
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"The plant care information makes choosing plants easier."</p>
+<div class="reviewer"><div><strong>Plant Lover</strong><small>PlantPal Customer</small></div></div>
+</div>
+<div class="review-card">
+<div class="stars">★★★★★</div>
+<p>"A lovely collection of plants for home decoration."</p>
+<div class="reviewer"><div><strong>Garden Lover</strong><small>PlantPal Customer</small></div></div>
+</div>
+</div>
+
+<div class="review-form">
+<h3 style="font-family:'Playfair Display',serif;margin-bottom:15px">Write a Review</h3>
+<div class="form-group"><input id="reviewName" placeholder="Your name"></div>
+<div class="form-group"><textarea id="reviewText" placeholder="Share your experience..."></textarea></div>
+<button class="btn" onclick="submitReview()">Submit Review</button>
+</div>
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+<h2>Stay Connected with Nature 🌿</h2>
+<p>Subscribe to receive plant care tips, updates and special offers.</p>
+<form class="newsletter-form" onsubmit="subscribe(event)">
+<input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+<button class="btn">Subscribe</button>
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<div class="footer-logo"><i class="fa-solid fa-leaf"></i> PlantPal</div>
+<p>Find your plant. Grow your happiness. Discover beautiful plants and learn how to care for them.</p>
+<div class="social-links">
+<a href="#"><i class="fa-brands fa-facebook"></i></a>
+<a href="#"><i class="fa-brands fa-instagram"></i></a>
+<a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+</div>
+<div>
+<h3>Quick Links</h3>
+<div class="footer-links">
+<a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#finder">Plant Finder</a>
+</div>
+</div>
+<div>
+<h3>Customer Support</h3>
+<div class="footer-links">
+<a href="#care">Plant Care</a><a href="#myplants">My Plants</a><a href="#community">Community</a><a href="#shop">Shopping</a>
+</div>
+</div>
+<div>
+<h3>Contact Information</h3>
+<p><i class="fa-solid fa-location-dot"></i> Sri Lanka</p>
+<p><i class="fa-solid fa-envelope"></i> plantpal@gmail.lk</p>
+<p><i class="fa-solid fa-phone"></i> +94 77 123 4567</p>
+<p><i class="fa-solid fa-clock"></i> Monday - Saturday</p>
+</div>
+</div>
+<div class="copyright"><p>© 2026 PlantPal. All Rights Reserved. Made with <i class="fa-solid fa-heart" style="color:#d79b88"></i> for Plant Lovers.</p></div>
+</div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer">
+<div class="cart-header"><h2>My Shopping Cart</h2><button onclick="closeCart()">×</button></div>
+<div id="cartItems"></div>
+<div class="cart-summary"><span>Subtotal</span><span id="cartTotal">LKR 0</span></div>
+<p class="cart-note">Secure online payment is available through PayHere when the server is configured. Delivery is free for orders of LKR 5,000 or more; otherwise LKR 350.</p>
+<button class="btn" style="width:100%;margin-top:20px" onclick="openCheckout()">Proceed to Checkout <i class="fa-solid fa-arrow-right"></i></button>
+</aside>
+
+<!-- CHECKOUT / PAYHERE MODAL -->
+<div class="modal-backdrop" id="checkoutModal" onclick="backdropClose(event,'checkoutModal')">
+  <div class="modal" style="max-width:620px">
+    <button class="modal-close" onclick="closeModal('checkoutModal')">×</button>
+    <h2>Secure Checkout 🌿</h2>
+    <p>Enter your delivery details. You will be redirected to PayHere to complete payment securely.</p>
+    <form id="checkoutForm" onsubmit="startPayHere(event)">
+      <div class="form-group"><label>Full Name</label><input id="payName" required autocomplete="name" placeholder="Your full name"></div>
+      <div class="form-group"><label>Email Address</label><input id="payEmail" type="email" required autocomplete="email" placeholder="name@example.com"></div>
+      <div class="form-group"><label>Phone Number</label><input id="payPhone" required autocomplete="tel" placeholder="07XXXXXXXX"></div>
+      <div class="form-group"><label>Delivery Address</label><textarea id="payAddress" required autocomplete="street-address" placeholder="House number, street and area"></textarea></div>
+      <div class="form-group"><label>City</label><input id="payCity" required autocomplete="address-level2" placeholder="Colombo"></div>
+      <div id="checkoutTotals" style="background:#eff2e9;border-radius:10px;padding:16px;margin:18px 0;font-size:13px;line-height:2"></div>
+      <p style="font-size:11px;margin-bottom:14px">Your card details are entered only on PayHere's secure payment page. PlantPal does not collect or store card numbers or CVV.</p>
+      <button class="btn" id="payNowButton" type="submit" style="width:100%">Continue to PayHere <i class="fa-solid fa-lock"></i></button>
+    </form>
+    <p id="checkoutError" role="alert" style="color:#a33;margin-top:12px"></p>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-backdrop" id="productModal" onclick="backdropClose(event,'productModal')">
+<div class="modal"><button class="modal-close" onclick="closeModal('productModal')">×</button><div id="productDetails"></div></div>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div class="modal-backdrop" id="accountModal" onclick="backdropClose(event,'accountModal')">
+<div class="modal" style="max-width:430px">
+<button class="modal-close" onclick="closeModal('accountModal')">×</button>
+<h2>Welcome to PlantPal</h2>
+<p>Enter your details to create a local demo profile.</p>
+<div class="form-group"><label>Your Name</label><input id="accountName" placeholder="Enter your name"></div>
+<div class="form-group"><label>Email Address</label><input type="email" id="accountEmail" placeholder="Enter your email"></div>
+<button class="btn" style="width:100%" onclick="saveAccount()">Save Profile</button>
+<p id="accountMessage" style="margin-top:15px"></p>
+</div>
+</div>
+
+<!-- WISHLIST MODAL -->
+<div class="modal-backdrop" id="wishlistModal" onclick="backdropClose(event,'wishlistModal')">
+<div class="modal"><button class="modal-close" onclick="closeModal('wishlistModal')">×</button><h2>My Wishlist ❤️</h2><div id="wishlistContent"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* PRODUCT DATABASE */
+const products = [
+{id:1,name:"Pothos Plant",category:"Indoor",price:850,tag:"Beginner Friendly",rating:"4.8",sunlight:"Low",care:"Low",description:"A versatile trailing plant that can be displayed on shelves or in hanging planters.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXrFm4Mt89dnelDUHQtOI7wRZKlXBphBApo8oeARf5FL8rRgj7yzuJpOWj&s=10"},
+{id:2,name:"ZZ plants",category:"Indoor",price:1800,tag:"Bestseller",rating:"4.9",sunlight:"Low",care:"Low",description:"A beautiful tropical plant with unique split leaves. A popular choice for decorating indoor spaces.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbXnUNLlzPKIgnPU-7M0vD8bFJVdKZS64mVsRJL2L68A&s=10"},
+{id:17,name:"Cast Iron Plant",category:"Indoor",price:2800,tag:"Easy Care",rating:"4.8",sunlight:"Low",care:"Low",description:"A popular low-maintenance indoor plant with attractive upright leaves.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkTxe-5DoTai6Jy7ry29LFe7mWMjSvxe2E4vRyUddxbAwJW2bjGi0yMEu4&s=10"},
+{id:4,name:"Rubber Plant",category:"Indoor",price:3000,tag:"Trending",rating:"4.7",sunlight:"Medium",care:"Medium",description:"A stylish indoor plant with large glossy leaves, suitable for decorative interiors.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgBxK7svPPvd0xAIwvScc4lygO5LQDp_rhLHanOdgmPP-Q2fmbgr5AYpA&s=10"},
+{id:5,name:"Monstera Plant",category:"Indoor",price:4900,tag:"Trending",rating:"4.7",sunlight:"Medium",care:"Medium",description:"A stylish indoor plant with large glossy leaves, suitable for decorative interiors.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiiKRLxKPnnyg9M7K9K8UdbrMlxDJkxuAwNE_kCWqrag&s=10"},
+{id:6,name:"Peace Lily",category:"Indoor",price:2000,tag:"Beautiful",rating:"4.7",sunlight:"Medium",care:"Medium",description:"A graceful flowering plant with elegant green leaves and beautiful white blooms.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4XMAvt7AdQubqUnnRri_DatdkxjU1GlnKPTTvqa2uSg&s=10"},
+{id:7,name:"Spider plant",category:"Indoor",price:800,tag:"Beautiful",rating:"4.7",sunlight:"Bright",care:"Low",description:"A graceful flowering plant with elegant green leaves and beautiful white blooms.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpNLN-YvDnVWldYiGk_ncCrmF_tz5LLP1sVd320RsGzkdZhTuDYAcxIJVy&s=10"},
+
+{id:8,name:"Areca Palm",category:"Outdoor",price:2500,tag:"Premium",rating:"4.9",sunlight:"Medium",care:"Medium",description:"A decorative palm that brings a tropical feel to gardens and suitable indoor spaces.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT96GgMF4bNOnNUlrx6D82XxpJ1r_p_fzEDNoGcVikpEQ&s=10"},
+{id:9,name:"Boxwood Plants",category:"Outdoor",price:1500,tag:"Premium",rating:"4.9",sunlight:"Medium",care:"Medium",description:"A decorative palm that brings a tropical feel to gardens and suitable indoor spaces.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsrwoOpp4j_FPT-FFFm6mZPVLAx7eU6sQ-Qz4weKqbOqOk5ocQ8wugEiWI&s=10"},
+{id:11,name:"Hostas Plants",category:"Outdoor",price:1200,tag:"Premium",rating:"4.9",sunlight:"Medium",care:"Medium",description:"A decorative palm that brings a tropical feel to gardens and suitable indoor spaces.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7yKVoQadzy0z5yRd13InVnI5mKuk48wE12OqC5s9E8w&s=10"},
+{id:21,name:"Lavender Plants",category:"Outdoor",price:950,tag:"Premium",rating:"4.9",sunlight:"High",care:"Low",description:"A decorative palm that brings a tropical feel to gardens and suitable indoor spaces.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVO3u5JW-3keXLZq6dL-7SYuMz5kRXP5Rrrvq3qmfGXQ&s=10"},
+{id:13,name:"Basil Plants",category:"Outdoor",price:750,tag:"Monstera",rating:"4.9",sunlight:"Medium",care:"Medium",description:"A decorative palm that brings a tropical feel to gardens and suitable indoor spaces.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-QDe7POQcPs248U5uLVRcgOlJEey-5Xn1lFhdf82pOw&s=10"},
+
+{id:14,name:"Echeveria",category:"Succulent",price:750,tag:"Easy Care",rating:"4.8",sunlight:"High",care:"Low",description:"A compact succulent with thick rounded leaves. Suitable for bright spaces.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqzbT5Y8SDlUChAAsaKSaqRE0Vf6NSWlE6N5UO8_HqV3TyR_0W5QypmTQ&s=10"},
+{id:15,name:"Zebra Plant",category:"Succulent",price:1500,tag:"Easy Care",rating:"4.8",sunlight:"Medium",care:"Low",description:"A compact succulent with thick rounded leaves. Suitable for bright spaces.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7x9U2YU7jYvnSTW96KFk7ow_871_WWCxwBincpwM26_v5Pf1Oyub2EjSf&s=10"},
+{id:16,name:"Hens and Chicks Plant",category:"Succulent",price:650,tag:"Easy Care",rating:"4.8",sunlight:"High",care:"Low",description:"A compact succulent with thick rounded leaves. Suitable for bright spaces.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNrBkPElFqIdzqu4O2oIV93NFEo-pHKXMW0bhp1lmL8w&s=10"},
+{id:20,name:"Aloe Vera",category:"Succulent",price:500,tag:"Popular",rating:"4.8",sunlight:"High",care:"Low",description:"A well-known succulent with thick leaves. It generally prefers bright light and well-draining soil.",image:"https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=800&q=85"},
+
+{id:12,name:"Rose Plant",category:"Flowering",price:650,tag:"Favourite",rating:"4.9",sunlight:"High",care:"High",description:"A classic flowering plant loved for its colourful flowers and garden beauty.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJIMkQDQ9tgd63r9B_hKf0JD_L2zD-LBGeiEZ9Hr3DWA&s=10"},
+{id:22,name:"Kalanchoe Blossfeldiana",category:"Flowering",price:750,tag:"Favourite",rating:"4.9",sunlight:"High",care:"High",description:"A classic flowering plant loved for its colourful flowers and garden beauty.",image:"https://sydneyplantmarket.com.au/cdn/shop/files/smart-planet-succulent-plants-0872454-4f_600_jpg.webp?v=1770767562&width=900"},
+{id:23,name:"Christmas Cactus",category:"Flowering",price:1200,tag:"Favourite",rating:"4.9",sunlight:"Bright Indirect Light",care:"Loe",description:"A classic flowering plant loved for its colourful flowers and garden beauty.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQuFpSH2z_crClf63eETpZbnVSyKHsN4LIKeWVv_QwEg&s=10"},
+{id:24,name:"Crown of Thorns Plant",category:"Flowering",price:600,tag:"Favourite",rating:"4.9",sunlight:"High",care:"High",description:"A classic flowering plant loved for its colourful flowers and garden beauty.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFiSa1YxoqzT8-Vh32FvfZJc8PzKxjiAE8qmIkpSnWFA&s=10"},
+{id:25,name:"Desert Rose Plant",category:"Flowering",price:1500,tag:"Favourite",rating:"4.9",sunlight:"High",care:"High",description:"A classic flowering plant loved for its colourful flowers and garden beauty.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbe0oeCgxATkbjTfVlyKVDTJPHi-bSUjz-IUfibRmvCQ&s=10"},
+{id:28,name:"Orchid Plant",category:"Flowering",price:2200,tag:"Premium",rating:"4.9",sunlight:"Medium",care:"High",description:"An elegant flowering plant with beautiful blooms. Follow its specific care requirements.",image:"https://bloomingden.com/development/media/blog/media/orchidplants.jpg"},
+
+
+/* EXISTING FERTILIZERS */
+{id:13,name:"Organic Plant Fertilizer",category:"Fertilizer",price:1200,tag:"Organic",rating:"4.9",sunlight:"N/A",care:"As Directed",description:"A natural organic fertilizer designed to support healthy plant growth and improve soil quality.",image:"https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=85"},
+{id:14,name:"Liquid Plant Fertilizer",category:"Fertilizer",price:950,tag:"Best Seller",rating:"4.8",sunlight:"N/A",care:"As Directed",description:"A liquid plant food that provides nutrients to support healthy leaves and plant development. Follow the product label for dilution and application.",image:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=85"},
+{id:15,name:"Purple Granular Fertilizer",category:"Fertilizer",price:750,tag:"Synthetic",rating:"4.9",sunlight:"N/A",care:"As Directed",description:"Organic compost that helps improve soil structure and provides nutrients for garden plants.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVzhkRVOs3r110LcszVfwwvVuw104agSLWd-hovOkP8w&s=10"},
+{id:16,name:"Vermicompost",category:"Fertilizer",price:1100,tag:"Eco Friendly",rating:"4.8",sunlight:"N/A",care:"As Directed",description:"Nutrient-rich compost produced with the help of earthworms, suitable for improving garden soil.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLLkl4sR7jRMXna3-LOY6DrXWu-m88XILi-nEYKE4aKg&s=10"},
+{id:17,name:"Blue Granular Fertilizer",category:"Fertilizer",price:750,tag:"Plant Nutrition",rating:"4.7",sunlight:"N/A",care:"As Directed",description:"A balanced plant nutrient product containing nitrogen, phosphorus and potassium. Follow the product label instructions.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfRugblUUMmysscJD_5K4TjLXywF29Xubmw2HqaPCsmA&s=10"},
+
+/* NEW SUCCULENT PLANTS */
+{id:19,name:"String of Pearls",category:"Succulent",price:1800,tag:"Trailing Succulent",rating:"4.9",sunlight:"Bright Indirect",care:"Low",description:"String of Pearls is a trailing succulent with small, round leaves that resemble pearls. It is ideal for hanging baskets and shelves. Provide bright indirect light, a well-draining potting mix and allow the soil to dry between waterings.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTerqihdYKyiyMVt4sz-0OEImyGHeUZsi1HoFuEcKdSdA&s=10"},
+{id:20,name:"Aeonium",category:"Succulent",price:1800,tag:"Rosette Succulent",rating:"4.8",sunlight:"Bright Light",care:"Low",description:"Aeonium is an attractive succulent known for its rosette-shaped leaves. It grows best in bright light and well-draining soil. Water when the growing medium has dried and avoid leaving the roots in standing water.",image:"https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=800&q=85"},
+{id:21,name:"Burro's Tail",category:"Succulent",price:1300,tag:"Hanging Favourite",rating:"4.9",sunlight:"Bright Indirect",care:"Low",description:"Burro's Tail is a trailing succulent with fleshy leaves arranged along hanging stems. It looks attractive in hanging pots. Give it bright indirect light, use a well-draining mix and handle gently because its leaves can detach easily.",image:"https://sacredelements.world/cdn/shop/articles/Burros-Tail-Sedum_53e22e1f-cbe9-4681-a023-59c0dd0f0ccd.jpg?v=1784150163"},
+
+
+/* NEW FERTILIZERS */
+{id:26,name:"Yaramila Fertilizer",category:"Fertilizer",price:950,tag:"Nitrogen Fertilizer",rating:"4.8",sunlight:"N/A",care:"As Directed",description:"Urea is a concentrated nitrogen fertilizer used to support leafy growth and green foliage. Apply only according to the product label, crop requirements and recommended rate. Excess nitrogen can damage plants and contribute to nutrient runoff.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvuCaAbIZAB8yI2CUywrdhTt8VKCG-MTV666sfjldnlg&s=10"},
+{id:27,name:"Potassium Fertilizer",category:"Fertilizer",price:750,tag:"Potassium Nutrition",rating:"4.9",sunlight:"N/A",care:"As Directed",description:"Potassium fertilizer supplies an essential plant nutrient that supports water regulation, general plant health and fruit and flower development. Choose a suitable formulation and follow the package directions and recommended application rate.",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-PCmteS7bEg6I53jeZdjvKX1BRPjkwVxrAG1W-N7xs3KvLhcnsSuN6R7T&s=10"}
+];
+
+let selectedCategory="All";
+let cart=JSON.parse(localStorage.getItem("pp_cart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("pp_wishlist")||"[]");
+let myPlants=JSON.parse(localStorage.getItem("pp_myplants")||"[]");
+let tasks=JSON.parse(localStorage.getItem("pp_tasks")||"[]");
+
+/* DISPLAY PRODUCTS */
+function renderProducts(){
+const grid=document.getElementById("productGrid");
+const search=document.getElementById("searchInput").value.toLowerCase();
+const sort=document.getElementById("sortSelect").value;
+
+let filtered=products.filter(p=>{
+const categoryMatch=selectedCategory==="All"||p.category===selectedCategory;
+const searchMatch=p.name.toLowerCase().includes(search)||p.category.toLowerCase().includes(search)||p.description.toLowerCase().includes(search);
+return categoryMatch&&searchMatch;
+});
+
+if(sort==="low")filtered.sort((a,b)=>a.price-b.price);
+if(sort==="high")filtered.sort((a,b)=>b.price-a.price);
+if(sort==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name));
+
+grid.innerHTML="";
+
+if(filtered.length===0){
+grid.innerHTML=`<div class="empty-state"><i class="fa-solid fa-leaf" style="font-size:35px"></i><h3 style="margin:12px">No products found</h3><p>Try another name or category.</p></div>`;
+return;
+}
+
+filtered.forEach(p=>{
+const liked=wishlist.includes(p.id);
+const isFertilizer=p.category==="Fertilizer";
+
+grid.innerHTML+=`
+<article class="product-card">
+<div class="product-image">
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+<span class="product-badge">${p.tag}</span>
+<button class="wishlist-btn ${liked?'liked':''}" onclick="toggleWishlist(${p.id})" aria-label="Add to wishlist">
+<i class="fa-${liked?'solid':'regular'} fa-heart"></i>
+</button>
+</div>
+<div class="product-info">
+<span class="product-category">${isFertilizer?'Fertilizer':p.category+' Plant'}</span>
+<h3>${p.name}</h3>
+<div class="product-rating">★★★★★ <span>${p.rating} / 5</span></div>
+<div class="product-meta">
+${isFertilizer
+? '<span><i class="fa-solid fa-seedling"></i> Plant Nutrition</span><span><i class="fa-solid fa-leaf"></i> Soil Care</span>'
+: `<span><i class="fa-solid fa-sun"></i> ${p.sunlight} Light</span><span><i class="fa-solid fa-droplet"></i> ${p.care} Care</span>`
+}
+</div>
+<div class="product-bottom">
+<span class="product-price">LKR ${p.price.toLocaleString()}</span>
+<div style="display:flex;gap:7px">
+<button class="add-cart" onclick="showProduct(${p.id})" title="View details"><i class="fa-regular fa-eye"></i></button>
+<button class="add-cart" onclick="addToCart(${p.id})" title="Add to cart"><i class="fa-solid fa-plus"></i></button>
+</div>
+</div>
+</div>
+</article>`;
+});
+}
+
+/* CATEGORY FILTER */
+function setCategory(category,button){
+selectedCategory=category;
+document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+
+if(button)button.classList.add("active");
+else{
+const matching=[...document.querySelectorAll(".filter-btn")].find(b=>b.textContent.trim().toLowerCase().startsWith(category.toLowerCase()));
+if(matching)matching.classList.add("active");
+}
+
+renderProducts();
+document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+
+/* PRODUCT DETAILS */
+function showProduct(id){
+const p=products.find(item=>item.id===id);
+if(!p)return;
+
+const isFertilizer=p.category==="Fertilizer";
+
+document.getElementById("productDetails").innerHTML=`
+<div class="modal-product">
+<img src="${p.image}" alt="${p.name}">
+<div>
+<span class="pill">${p.category}</span>
+<h3>${p.name}</h3>
+<div class="product-rating">★★★★★ ${p.rating} / 5</div>
+<div class="price">LKR ${p.price.toLocaleString()}</div>
+<p>${p.description}</p>
+${isFertilizer
+? '<p style="margin-top:13px"><strong>Product Type:</strong> Plant Fertilizer</p><p><strong>Application:</strong> Follow the product label instructions.</p>'
+: `<p style="margin-top:13px"><strong>Light:</strong> ${p.sunlight}</p><p><strong>Care level:</strong> ${p.care}</p>`
+}
+<button class="btn" style="margin-top:20px;width:100%" onclick="addToCart(${p.id});closeModal('productModal')">Add to Cart <i class="fa-solid fa-bag-shopping"></i></button>
+</div>
+</div>`;
+document.getElementById("productModal").classList.add("show");
+}
+
+/* WISHLIST */
+function toggleWishlist(id){
+if(wishlist.includes(id)){
+wishlist=wishlist.filter(x=>x!==id);
+showToast("Removed from wishlist");
+}else{
+wishlist.push(id);
+showToast("Added to your wishlist ❤️");
+}
+localStorage.setItem("pp_wishlist",JSON.stringify(wishlist));
+updateCounts();
+renderProducts();
+}
+
+function showWishlist(){
+const content=document.getElementById("wishlistContent");
+if(wishlist.length===0){
+content.innerHTML="<p>Your wishlist is empty. Add your favourite products from the shop.</p>";
+}else{
+content.innerHTML=wishlist.map(id=>{
+const p=products.find(x=>x.id===id);
+if(!p)return "";
+return `<div class="cart-item">
+<img src="${p.image}" alt="${p.name}">
+<div class="cart-item-info">
+<strong>${p.name}</strong><small>LKR ${p.price.toLocaleString()}</small>
+<div style="margin-top:9px">
+<button class="btn btn-small" onclick="addToCart(${p.id})">Add to Cart</button>
+<button class="btn btn-small btn-outline" onclick="toggleWishlist(${p.id});showWishlist()">Remove</button>
+</div>
+</div>
+</div>`;
+}).join("");
+}
+document.getElementById("wishlistModal").classList.add("show");
+}
+
+/* CART */
+function addToCart(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+const existing=cart.find(x=>x.id===id);
+if(existing)existing.quantity++;
+else cart.push({...p,quantity:1});
+saveCart();
+showToast(p.name+" added to your cart!");
+}
+
+function saveCart(){
+localStorage.setItem("pp_cart",JSON.stringify(cart));
+updateCart();
+}
+
+function updateCart(){
+const container=document.getElementById("cartItems");
+container.innerHTML="";
+let total=0,count=0;
+
+cart.forEach(item=>{
+total+=item.price*item.quantity;
+count+=item.quantity;
+container.innerHTML+=`
+<div class="cart-item">
+<img src="${item.image}" alt="${item.name}">
+<div class="cart-item-info">
+<strong>${item.name}</strong><small>LKR ${item.price.toLocaleString()}</small>
+<div class="quantity">
+<button onclick="changeQuantity(${item.id},-1)">−</button>
+<span>${item.quantity}</span>
+<button onclick="changeQuantity(${item.id},1)">+</button>
+</div>
+</div>
+<button class="remove-item" onclick="removeCartItem(${item.id})"><i class="fa-solid fa-trash"></i></button>
+</div>`;
+});
+
+if(cart.length===0){
+container.innerHTML=`<div style="text-align:center;padding:45px 10px"><i class="fa-solid fa-basket-shopping" style="font-size:40px;color:var(--sage)"></i><h3 style="font-family:'Playfair Display',serif;margin:15px 0">Your cart is empty</h3><p style="font-size:12px;color:var(--muted)">Find your favourite products and add them here.</p></div>`;
+}
+
+document.getElementById("cartTotal").textContent="LKR "+total.toLocaleString();
+document.getElementById("cartCount").textContent=count;
+}
+
+function changeQuantity(id,amount){
+const item=cart.find(x=>x.id===id);
+if(!item)return;
+item.quantity+=amount;
+if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
+saveCart();
+}
+
+function removeCartItem(id){
+cart=cart.filter(x=>x.id!==id);
+saveCart();
+showToast("Item removed from cart");
+}
+
+function openCart(){
+document.getElementById("cartDrawer").classList.add("open");
+document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart(){
+document.getElementById("cartDrawer").classList.remove("open");
+document.getElementById("overlay").classList.remove("show");
+}
+
+function openCheckout(){
+if(cart.length===0){showToast("Your cart is empty");return;}
+closeCart();
+const profile=JSON.parse(localStorage.getItem("pp_profile")||"null");
+if(profile){document.getElementById("payName").value=profile.name||"";document.getElementById("payEmail").value=profile.email||"";}
+const subtotal=cart.reduce((sum,item)=>sum+(Number(item.price)*Number(item.quantity)),0);
+const delivery=subtotal>=5000?0:350;
+document.getElementById("checkoutTotals").innerHTML=`<div style="display:flex;justify-content:space-between"><span>Subtotal</span><strong>LKR ${subtotal.toLocaleString()}</strong></div><div style="display:flex;justify-content:space-between"><span>Delivery</span><strong>${delivery===0?'FREE':'LKR '+delivery.toLocaleString()}</strong></div><hr style="border:0;border-top:1px solid #d8dfd2;margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:16px;color:#183d2b"><strong>Total</strong><strong>LKR ${(subtotal+delivery).toLocaleString()}</strong></div>`;
+document.getElementById("checkoutError").textContent="";
+document.getElementById("checkoutModal").classList.add("show");
+}
+
+async function startPayHere(event){
+event.preventDefault();
+if(cart.length===0){showToast("Your cart is empty");return;}
+const button=document.getElementById("payNowButton");
+const error=document.getElementById("checkoutError");
+button.disabled=true;button.textContent="Preparing secure payment...";error.textContent="";
+try{
+const response=await fetch('/api/payhere/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+customer:{name:document.getElementById('payName').value.trim(),email:document.getElementById('payEmail').value.trim(),phone:document.getElementById('payPhone').value.trim(),address:document.getElementById('payAddress').value.trim(),city:document.getElementById('payCity').value.trim()},
+items:cart.map(item=>({name:item.name,quantity:item.quantity}))
+})});
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||'Unable to start payment.');
+const form=document.createElement('form');form.method='POST';form.action=data.checkoutUrl;
+Object.entries(data.payment).forEach(([key,value])=>{const input=document.createElement('input');input.type='hidden';input.name=key;input.value=String(value);form.appendChild(input);});
+document.body.appendChild(form);form.submit();
+}catch(err){error.textContent=err.message||'Something went wrong. Please try again.';button.disabled=false;button.innerHTML='Continue to PayHere <i class="fa-solid fa-lock"></i>';}
+}
+
+async function checkPaymentReturn(){
+const params=new URLSearchParams(location.search);
+const orderId=params.get('order_id');
+const paymentState=params.get('payment');
+if(!orderId||!paymentState)return;
+if(paymentState==='cancel'){showToast('Payment was cancelled. Your cart is still available.');return;}
+try{
+const response=await fetch('/api/orders/'+encodeURIComponent(orderId));
+if(!response.ok)throw new Error('Order status not available yet');
+const data=await response.json();
+if(data.status==='PAID'){
+cart=[];saveCart();showToast('Payment successful! Order '+orderId);
+}else if(data.status==='PENDING'){
+showToast('Payment submitted. Waiting for PayHere confirmation.');
+}else{showToast('Payment status: '+data.status+'. Please contact PlantPal if you need help.');}
+}catch(e){showToast('Returned from payment. Your order status will update after gateway confirmation.');}
+}
+
+
+/* PLANT FINDER */
+function findPlant(){
+const place=document.getElementById("findPlace").value;
+const light=document.getElementById("findLight").value;
+const time=document.getElementById("findTime").value;
+const type=document.getElementById("findType").value;
+
+let matches=products.filter(p=>{
+if(p.category==="Fertilizer")return false;
+const placeMatch=place==="Indoor"
+? p.category==="Indoor"||p.category==="Succulent"
+: p.category==="Outdoor"||p.category==="Flowering"||p.category==="Succulent";
+const lightMatch=p.sunlight===light||light==="Medium"||
+(p.sunlight==="Bright Indirect"&&light==="Medium")||
+(p.sunlight==="Bright Light"&&light==="High");
+const careMatch=time==="Low"?p.care==="Low":true;
+const typeMatch=type==="Any"||(type==="Indoor"&&p.category==="Indoor")||p.category===type;
+return placeMatch&&lightMatch&&careMatch&&typeMatch;
+});
+
+if(matches.length===0){
+matches=products.filter(p=>p.category!=="Fertilizer"&&(p.category===type||type==="Any"));
+}
+
+const result=document.getElementById("finderResult");
+result.classList.remove("hidden");
+
+if(matches.length===0){
+result.innerHTML="<strong>No exact match found.</strong><br>Try changing your preferences.";
+return;
+}
+
+result.innerHTML=`<strong><i class="fa-solid fa-wand-magic-sparkles"></i> Your Recommended Plants</strong>
+<div style="display:grid;gap:10px;margin-top:12px">
+${matches.slice(0,3).map(p=>`
+<div style="display:flex;align-items:center;gap:12px;background:white;padding:9px;border-radius:8px">
+<img src="${p.image}" style="width:55px;height:55px;border-radius:7px">
+<div style="flex:1"><strong>${p.name}</strong><div style="font-size:10px">LKR ${p.price.toLocaleString()}</div></div>
+<button class="btn btn-small" onclick="addToCart(${p.id})">Add</button>
+</div>`).join("")}
+</div>`;
+}
+
+/* CARE ARTICLES */
+function showCare(type){
+const articles={
+watering:{
+title:"How to Water Your Plants Correctly",
+body:[
+"Check the soil before watering. Different plants have different water requirements.",
+"Avoid watering on a fixed schedule without checking soil moisture.",
+"Use pots with suitable drainage holes to help prevent waterlogging.",
+"Water the soil carefully and avoid leaving standing water in the pot tray.",
+"Adjust watering according to plant type, pot size, temperature and growing conditions."
+]},
+sunlight:{
+title:"Understanding Plant Sunlight Requirements",
+body:[
+"Bright indirect light is suitable for many common indoor plants.",
+"Some plants can tolerate lower light conditions, but growth may be slower.",
+"Succulents commonly need brighter light than many foliage plants.",
+"Avoid moving plants suddenly from low light into intense direct sunlight.",
+"Observe your plant's leaves and growth to understand whether its lighting conditions are suitable."
+]},
+fertilizer:{
+title:"How to Feed Your Plants",
+body:[
+"Choose a fertilizer suitable for the plant type and growing medium.",
+"Organic compost and vermicompost can help improve soil structure and nutrient content.",
+"Liquid fertilizers may need to be diluted before application.",
+"Always follow the manufacturer's instructions and recommended application rates.",
+"Avoid applying more fertilizer than recommended, as excess nutrients can damage plants.",
+"Do not fertilize stressed or unhealthy plants without checking their specific needs."
+]}
+};
+
+const article=articles[type];
+document.getElementById("productDetails").innerHTML=`
+<span class="eyebrow">PLANTPAL CARE KNOWLEDGE</span>
+<h2 style="margin-top:12px">${article.title}</h2>
+<ul style="padding-left:20px;margin-top:20px;line-height:2.2;color:#68776a;font-size:13px">
+${article.body.map(item=>`<li>${item}</li>`).join("")}
+</ul>
+<button class="btn" style="margin-top:25px" onclick="closeModal('productModal')">Close Guide</button>`;
+document.getElementById("productModal").classList.add("show");
+}
+
+/* CARE TASKS */
+function addTask(){
+const input=document.getElementById("taskInput");
+const title=input.value.trim();
+if(!title){showToast("Enter a care task first");return;}
+tasks.push({id:Date.now(),title,done:false});
+input.value="";
+saveTasks();
+showToast("Care task added");
+}
+
+function saveTasks(){
+localStorage.setItem("pp_tasks",JSON.stringify(tasks));
+renderTasks();
+}
+
+function renderTasks(){
+const list=document.getElementById("taskList");
+list.innerHTML="";
+
+if(tasks.length===0){
+list.innerHTML="<p style='font-size:12px;color:var(--muted);padding:15px 0'>No care tasks yet. Add your first task.</p>";
+}
+
+tasks.forEach(task=>{
+list.innerHTML+=`
+<div class="task-item ${task.done?'done':''}">
+<input type="checkbox" ${task.done?'checked':''} onchange="toggleTask(${task.id})">
+<span>${escapeHTML(task.title)}</span>
+<button onclick="deleteTask(${task.id})"><i class="fa-solid fa-trash"></i></button>
+</div>`;
+});
+
+document.getElementById("taskTotal").textContent=tasks.length;
+document.getElementById("taskDone").textContent=tasks.filter(t=>t.done).length;
+}
+
+function toggleTask(id){
+const task=tasks.find(t=>t.id===id);
+if(task)task.done=!task.done;
+saveTasks();
+}
+
+function deleteTask(id){
+tasks=tasks.filter(t=>t.id!==id);
+saveTasks();
+}
+
+/* MY PLANTS */
+function addMyPlant(){
+const name=document.getElementById("myPlantName").value.trim();
+const type=document.getElementById("myPlantType").value;
+if(!name){showToast("Enter a plant name");return;}
+
+myPlants.push({id:Date.now(),name,type});
+localStorage.setItem("pp_myplants",JSON.stringify(myPlants));
+document.getElementById("myPlantName").value="";
+renderJournal();
+showToast("Your plant was added!");
+}
+
+function renderJournal(){
+const list=document.getElementById("journalList");
+list.innerHTML="";
+
+if(myPlants.length===0){
+list.innerHTML="<p style='font-size:12px;color:var(--muted)'>Your personal plant collection is empty. Add your first plant!</p>";
+return;
+}
+
+myPlants.forEach(plant=>{
+list.innerHTML+=`
+<div class="journal-item">
+<div class="journal-icon"><i class="fa-solid fa-seedling"></i></div>
+<div><strong>${escapeHTML(plant.name)}</strong><small>${escapeHTML(plant.type)}</small></div>
+<button onclick="deleteMyPlant(${plant.id})"><i class="fa-solid fa-trash"></i></button>
+</div>`;
+});
+}
+
+function deleteMyPlant(id){
+myPlants=myPlants.filter(p=>p.id!==id);
+localStorage.setItem("pp_myplants",JSON.stringify(myPlants));
+renderJournal();
+showToast("Plant removed");
+}
+
+/* CUSTOMER REVIEWS */
+function submitReview(){
+const name=document.getElementById("reviewName").value.trim();
+const review=document.getElementById("reviewText").value.trim();
+if(!name||!review){showToast("Please complete both review fields");return;}
+
+const card=document.createElement("div");
+card.className="review-card";
+
+const stars=document.createElement("div");
+stars.className="stars";
+stars.textContent="★★★★★";
+
+const paragraph=document.createElement("p");
+paragraph.textContent='"'+review+'"';
+
+const reviewer=document.createElement("div");
+reviewer.className="reviewer";
+
+const details=document.createElement("div");
+const strong=document.createElement("strong");
+strong.textContent=name;
+const small=document.createElement("small");
+small.textContent="PlantPal Customer";
+
+details.append(strong,small);
+reviewer.append(details);
+card.append(stars,paragraph,reviewer);
+document.getElementById("reviewGrid").prepend(card);
+
+document.getElementById("reviewName").value="";
+document.getElementById("reviewText").value="";
+showToast("Thank you for sharing your review!");
+}
+
+/* NEWSLETTER */
+function subscribe(event){
+event.preventDefault();
+const email=document.getElementById("newsletterEmail").value.trim();
+if(!email)return;
+showToast("Thank you for subscribing!");
+document.getElementById("newsletterEmail").value="";
+}
+
+/* ACCOUNT */
+function openAccount(){
+const profile=JSON.parse(localStorage.getItem("pp_profile")||"null");
+if(profile){
+document.getElementById("accountName").value=profile.name;
+document.getElementById("accountEmail").value=profile.email;
+}
+document.getElementById("accountModal").classList.add("show");
+}
+
+function saveAccount(){
+const name=document.getElementById("accountName").value.trim();
+const email=document.getElementById("accountEmail").value.trim();
+if(!name||!email){showToast("Please enter your name and email");return;}
+
+localStorage.setItem("pp_profile",JSON.stringify({name,email}));
+document.getElementById("accountMessage").textContent="Your local demo profile has been saved.";
+showToast("Profile saved successfully");
+}
+
+/* COUNTS */
+function updateCounts(){
+document.getElementById("wishCount").textContent=wishlist.length;
+const total=cart.reduce((sum,item)=>sum+item.quantity,0);
+document.getElementById("cartCount").textContent=total;
+}
+
+/* MOBILE NAVIGATION */
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("navLinks").classList.remove("show");
+});
+});
+
+/* MODAL HELPERS */
+function closeModal(id){
+document.getElementById(id).classList.remove("show");
+}
+
+function backdropClose(event,id){
+if(event.target.id===id)closeModal(id);
+}
+
+/* TOAST */
+let toastTimer;
+function showToast(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+/* SAFE TEXT */
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[char]);
+}
+
+/* INITIALIZE WEBSITE */
+renderProducts();
+updateCart();
+updateCounts();
+renderTasks();
+renderJournal();
+checkPaymentReturn();
+</script>
+
+</body>
+</html>
